@@ -1,0 +1,9 @@
+src/
+examples/
+demo/
+.vscode/
+.idea/
+*.log
+*.tsbuildinfo
+tsconfig.json
+vite.config.ts

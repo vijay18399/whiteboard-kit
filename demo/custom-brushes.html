@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Creative Studio — Creative Drawing Book</title>
+
+  <!-- Rounded playful fonts: Nunito & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- 1. Peer Dependency: Fabric.js v7 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js"></script>
+
+  <!-- 2. WhiteboardKit UMD bundle -->
+  <script src="../dist/index.umd.js"></script>
+
+  <!-- 3. Web Audio Sounds & Modular Brushes -->
+  <script src="./brushes/brush-sounds.js"></script>
+  <script src="./brushes/rainbow.brush.js"></script>
+  <script src="./brushes/star.brush.js"></script>
+  <script src="./brushes/bubble.brush.js"></script>
+  <script src="./brushes/confetti.brush.js"></script>
+  <script src="./brushes/puppy-paws.brush.js"></script>
+  <script src="./brushes/laser.brush.js"></script>
+  <script src="./brushes/paint-bucket.brush.js"></script>
+
+  <!-- Modular Stylesheet -->
+  <link rel="stylesheet" href="./css/custom-brushes.css" />
+</head>
+
+<body>
+
+  <div class="studio-root">
+
+    <!-- 1. LEFT SIDEBAR: 2-Column Square Grid for Tools & Actions -->
+    <aside class="left-tools-sidebar">
+
+      <div>
+        <div class="sidebar-section-label">Tools</div>
+        <!-- 2-Column Square Grid for Tools -->
+        <div class="tools-square-grid">
+          <!-- 1. Pencil -->
+          <button class="square-card active" data-tool="freedraw" title="Pencil">
+            <div class="badge-icon">
+              <i data-lucide="pencil"></i>
+            </div>
+            <span>Pencil</span>
+          </button>
+
+          <!-- 2. Eraser (Built-in Pixel Eraser from WhiteboardKit) -->
+          <button class="square-card" data-tool="eraser" title="Eraser">
+            <div class="badge-icon">
+              <i data-lucide="eraser"></i>
+            </div>
+            <span>Eraser</span>
+          </button>
+
+          <!-- 3. Fill Bucket -->
+          <button class="square-card" data-tool="bucket" title="Paint Bucket">
+            <div class="badge-icon">
+              <i data-lucide="paint-bucket"></i>
+            </div>
+            <span>Fill</span>
+          </button>
+
+          <!-- 4. Puppy Paws -->
+          <button class="square-card" data-tool="puppy" title="Puppy Footsteps">
+            <div class="badge-icon">
+              <i data-lucide="paw-print"></i>
+            </div>
+            <span>Puppy</span>
+          </button>
+
+          <!-- 5. Confetti -->
+          <button class="square-card" data-tool="confetti" title="Confetti Ribbons">
+            <div class="badge-icon">
+              <i data-lucide="party-popper"></i>
+            </div>
+            <span>Confetti</span>
+          </button>
+
+          <!-- 6. Rainbow -->
+          <button class="square-card" data-tool="rainbow" title="Glow Rainbow">
+            <div class="badge-icon">
+              <i data-lucide="palette"></i>
+            </div>
+            <span>Rainbow</span>
+          </button>
+
+          <!-- 7. Stars -->
+          <button class="square-card" data-tool="stars" title="Twinkling Stars">
+            <div class="badge-icon">
+              <i data-lucide="star"></i>
+            </div>
+            <span>Stars</span>
+          </button>
+
+          <!-- 8. Bubbles -->
+          <button class="square-card" data-tool="bubbles" title="Soap Bubbles">
+            <div class="badge-icon">
+              <i data-lucide="circle-dot"></i>
+            </div>
+            <span>Bubbles</span>
+          </button>
+
+          <!-- 9. Laser -->
+          <button class="square-card" data-tool="laser" title="Laser Pointer" style="grid-column: span 2;">
+            <div class="badge-icon">
+              <i data-lucide="flame"></i>
+            </div>
+            <span>Laser</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider-sep"></div>
+
+      <!-- Actions Section in Left Sidebar -->
+      <div>
+        <div class="sidebar-section-label">Actions</div>
+        <div class="tools-square-grid">
+          <!-- Undo -->
+          <button class="action-square-btn" id="btnUndo" title="Undo">
+            <i data-lucide="undo-2"></i>
+            <span>Undo</span>
+          </button>
+
+          <!-- Redo -->
+          <button class="action-square-btn" id="btnRedo" title="Redo">
+            <i data-lucide="redo-2"></i>
+            <span>Redo</span>
+          </button>
+
+          <!-- Save / Download Image -->
+          <button class="action-square-btn save-act" id="btnSaveImage" title="Save Artwork">
+            <i data-lucide="download"></i>
+            <span>Save Art</span>
+          </button>
+
+          <!-- Color Book / Background Image -->
+          <button class="action-square-btn colorbook-act" id="btnColoringPage" title="Coloring Page">
+            <i data-lucide="image-plus"></i>
+            <span>Book</span>
+          </button>
+
+          <!-- Clear Canvas -->
+          <button class="action-square-btn danger-act" id="btnClear" title="Clear Canvas">
+            <i data-lucide="trash-2"></i>
+            <span>Clear Canvas</span>
+          </button>
+        </div>
+      </div>
+
+      <input type="file" id="bgFileInput" accept="image/*" />
+
+    </aside>
+
+    <!-- 2. CENTER: Canvas Viewport -->
+    <main class="center-canvas-area">
+      <whiteboard-element id="whiteboard" local-storage-key="kids-studio-v9"></whiteboard-element>
+    </main>
+
+    <!-- 3. RIGHT SIDEBAR: Colors & Tip Sizes -->
+    <aside class="right-colors-sidebar">
+
+      <div class="colors-scroll-container">
+        <div class="sidebar-section-label">Crayon Colors</div>
+        <div class="right-colors-grid">
+          <!-- Neutrals -->
+          <div class="swatch-circle active" data-color="#000000" style="background: #000000;" title="Black"></div>
+          <div class="swatch-circle" data-color="#FFFFFF" style="background: #FFFFFF;" title="White"></div>
+          <div class="swatch-circle" data-color="#95918C" style="background: #95918C;" title="Gray"></div>
+
+          <!-- Browns & Skin / Earth -->
+          <div class="swatch-circle" data-color="#B4674D" style="background: #B4674D;" title="Brown"></div>
+          <div class="swatch-circle" data-color="#FDD9B5" style="background: #FDD9B5;" title="Apricot / Skin"></div>
+          <div class="swatch-circle" data-color="#FFAE42" style="background: #FFAE42;" title="Yellow-Orange"></div>
+
+          <!-- Reds & Pinks -->
+          <div class="swatch-circle" data-color="#ED0A3F" style="background: #ED0A3F;" title="Red"></div>
+          <div class="swatch-circle" data-color="#FD0E35" style="background: #FD0E35;" title="Scarlet"></div>
+          <div class="swatch-circle" data-color="#FF5349" style="background: #FF5349;" title="Red-Orange"></div>
+
+          <div class="swatch-circle" data-color="#FF7538" style="background: #FF7538;" title="Orange"></div>
+          <div class="swatch-circle" data-color="#FFAACC" style="background: #FFAACC;" title="Carnation Pink"></div>
+          <div class="swatch-circle" data-color="#F75394" style="background: #F75394;" title="Violet-Red"></div>
+
+          <!-- Yellows & Greens -->
+          <div class="swatch-circle" data-color="#FCE883" style="background: #FCE883;" title="Yellow"></div>
+          <div class="swatch-circle" data-color="#F0E891" style="background: #F0E891;" title="Green-Yellow"></div>
+          <div class="swatch-circle" data-color="#C5E384" style="background: #C5E384;" title="Yellow-Green"></div>
+
+          <div class="swatch-circle" data-color="#1CAC78" style="background: #1CAC78;" title="Green"></div>
+          <div class="swatch-circle" data-color="#0D98BA" style="background: #0D98BA;" title="Blue-Green"></div>
+          <div class="swatch-circle" data-color="#1DACD6" style="background: #1DACD6;" title="Cerulean"></div>
+
+          <!-- Blues & Purples -->
+          <div class="swatch-circle" data-color="#87CEEB" style="background: #87CEEB;" title="Sky Blue"></div>
+          <div class="swatch-circle" data-color="#1F75FE" style="background: #1F75FE;" title="Blue"></div>
+          <div class="swatch-circle" data-color="#3C69E7" style="background: #3C69E7;" title="Bluetiful"></div>
+          <div class="swatch-circle" data-color="#5D76CB" style="background: #5D76CB;" title="Indigo"></div>
+
+          <div class="swatch-circle" data-color="#7366BD" style="background: #7366BD;" title="Blue-Violet"></div>
+          <div class="swatch-circle" data-color="#926EAE" style="background: #926EAE;" title="Violet (Purple)"></div>
+          <div class="swatch-circle" data-color="#C0448F" style="background: #C0448F;" title="Red-Violet"></div>
+
+          <!-- Custom Color Picker Wheel -->
+          <div class="swatch-circle rainbow-picker" id="customColorPickerWrapper" title="Custom Color Picker">
+            <input type="color" id="customColorInput" value="#ED0A3F" title="Choose any custom color">
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-sep"></div>
+
+      <!-- Tip Thickness -->
+      <div>
+        <div class="sidebar-section-label">Size</div>
+        <div class="tip-size-row">
+          <button class="tip-pill" data-size="4" title="Fine">
+            <span class="dot" style="width: 6px; height: 6px;"></span>
+          </button>
+          <button class="tip-pill active" data-size="12" title="Medium">
+            <span class="dot" style="width: 12px; height: 12px;"></span>
+          </button>
+          <button class="tip-pill" data-size="22" title="Thick">
+            <span class="dot" style="width: 18px; height: 18px;"></span>
+          </button>
+          <button class="tip-pill" data-size="36" title="Jumbo">
+            <span class="dot" style="width: 24px; height: 24px;"></span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Visual Coloring Book Modal -->
+  <div class="modal-backdrop" id="coloringModal">
+    <div class="coloring-modal-content">
+      <div class="modal-header-bar">
+        <div class="modal-title-text">🎨 Choose a Coloring Page!</div>
+        <button class="modal-close-btn" id="btnCloseModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Public Domain Coloring Pages Grid (Populated dynamically) -->
+      <div class="coloring-pages-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modular Logic -->
+  <script src="./js/custom-brushes.js"></script>
+
+</body>
+
+</html>

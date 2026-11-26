@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whiteboard Studio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- 1. Peer Dependency: Fabric.js v7 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js"></script>
+
+  <!-- 2. WhiteboardKit UMD / CDN bundle (Lit included) -->
+  <script src="../dist/index.umd.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #F8FAFC;
+    }
+
+    .app-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top Left: Badge & Stylebar */
+    .top-left {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      color: #0F172A;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      width: fit-content;
+    }
+    .studio-badge .pill {
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* Top Center: Main Built-in Toolbar */
+    .top-center {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+
+    /* Bottom Left: Zoom / History / Clear Control Panel */
+    .bottom-left {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 20;
+    }
+
+    whiteboard-element {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .top-left {
+        top: 10px;
+        left: 10px;
+        z-index: 150;
+      }
+
+      /* Toolbar docks to bottom of screen on mobile, elevated 50px */
+      .top-center {
+        top: auto;
+        bottom: 62px;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        z-index: 120;
+        padding: 0 10px;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+
+      .top-center whiteboard-toolbar {
+        pointer-events: auto;
+        width: 100%;
+      }
+
+      /* Zoom & history controls sit unobtrusively above bottom toolbar or top right */
+      .bottom-left {
+        top: 10px;
+        right: 10px;
+        left: auto;
+        bottom: auto;
+        z-index: 110;
+        transform: scale(0.95);
+        transform-origin: top right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-viewport">
+    
+    <!-- Top Left -->
+    <div class="top-left">
+      <!-- Color / Stroke / Font Stylebar Component -->
+      <whiteboard-stylebar id="stylebar"></whiteboard-stylebar>
+    </div>
+
+    <!-- Top Center -->
+    <div class="top-center">
+      <!-- Full-Featured Built-in Toolbar Component -->
+      <whiteboard-toolbar id="toolbar"></whiteboard-toolbar>
+    </div>
+
+    <!-- Bottom Left -->
+    <div class="bottom-left">
+      <!-- Zoom & History Control Panel Component -->
+      <whiteboard-control-panel id="control"></whiteboard-control-panel>
+    </div>
+
+    <!-- Right-click Context Menu Component -->
+    <whiteboard-context-menu></whiteboard-context-menu>
+
+    <!-- Infinite Whiteboard Canvas Engine -->
+    <whiteboard-element id="whiteboard" local-storage-key="cdn-full-demo"></whiteboard-element>
+
+  </div>
+
+  <script>
+    const wb = document.getElementById('whiteboard');
+    const toolbar = document.getElementById('toolbar');
+    const stylebar = document.getElementById('stylebar');
+    const control = document.getElementById('control');
+
+    // Wait until custom elements are registered
+    customElements.whenDefined('whiteboard-element').then(() => {
+      const controller = wb.getController();
+      if (!controller) return;
+
+      // Bind controller to zoom / history controls
+      control.controller = controller;
+
+      // Handle tool selection from toolbar
+      toolbar.addEventListener('tool-select', (e) => {
+        if (e.detail.tool === 'image') {
+          wb.addImage();
+        } else {
+          wb.setTool(e.detail.tool);
+        }
+      });
+
+      // Handle color, stroke width, and font changes from stylebar
+      stylebar.addEventListener('style-change', (e) => {
+        const { color, fill, strokeWidth, fontFamily } = e.detail;
+        controller.setStyle({ color, fill, width: strokeWidth });
+        const brush = controller.getCanvas()?.freeDrawingBrush;
+        if (brush && 'setFontFamily' in brush) {
+          brush.setFontFamily(fontFamily);
+        }
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+      console.log('Full Whiteboard Studio successfully initialized via CDN!');
+    });
+  </script>
+
+</body>
+</html>

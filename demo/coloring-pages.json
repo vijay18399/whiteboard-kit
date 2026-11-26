@@ -1,0 +1,17 @@
+[
+  {
+    "id": "baby-lion",
+    "title": "Baby Lion",
+    "url": "./assets/coloring/baby-lion-coloring-page.svg"
+  },
+  {
+    "id": "cute-kitten",
+    "title": "Cute Kitten",
+    "url": "./assets/coloring/cute-kitten-coloring-page.svg"
+  },
+  {
+    "id": "happy-puppy",
+    "title": "Happy Puppy",
+    "url": "./assets/coloring/happy-puppy-coloring-page.svg"
+  }
+]

@@ -1,0 +1,435 @@
+/* Clean, robust UI styles for React Whiteboard Demo */
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: #fafafa;
+}
+
+whiteboard-element {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Base button and input resets */
+button {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+/* Floating dock layout & controls */
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #fafafa;
+  color: #1e1e1e;
+}
+
+.canvas-dot-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image: radial-gradient(#d4d4d8 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.canvas-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Glassmorphism Surface Base */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+/* 1. Top Left App Pill */
+.top-left-pill {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 40;
+  padding: 6px 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff4040, #ff9900, #24a148);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+  letter-spacing: -0.2px;
+}
+
+.pill-divider {
+  width: 1px;
+  height: 18px;
+  background-color: #e4e4e7;
+  margin: 0 2px;
+}
+
+.history-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #52525b;
+  transition: all 0.15s ease;
+}
+
+.history-btn:hover:not(:disabled) {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.history-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* 2. Top Right Actions */
+.top-right-actions {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clear-btn {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717a;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.clear-btn:hover {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+.export-btn {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background-color: #18181b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.15s ease;
+}
+
+.export-btn:hover {
+  background-color: #27272a;
+  transform: translateY(-1px);
+}
+
+.export-btn:active {
+  transform: scale(0.98);
+}
+
+/* 3. Floating Bottom Center Dock Toolbar */
+.bottom-dock {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 6px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.1), 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+}
+
+.dock-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #52525b;
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dock-btn:hover {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.dock-btn.active {
+  background-color: #18181b;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background-color: #e4e4e7;
+  margin: 0 3px;
+}
+
+/* Shapes Flyout Popover */
+.shapes-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 38px);
+  gap: 6px;
+  z-index: 50;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12);
+}
+
+.shape-opt-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #52525b;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+
+.shape-opt-btn:hover {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.shape-opt-btn.active {
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.shape-shortcut {
+  font-size: 8px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* 4. Floating Properties Inspector */
+.properties-panel {
+  position: absolute;
+  top: 70px;
+  right: 16px;
+  z-index: 40;
+  padding: 14px;
+  border-radius: 16px;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.prop-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #71717a;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 6px;
+}
+
+.color-swatch-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease;
+}
+
+.color-swatch-btn:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch-btn.selected {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #18181b;
+  transform: scale(1.05);
+}
+
+.prop-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #f4f4f5;
+}
+
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background-color: #f4f4f5;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.size-btn {
+  height: 28px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #71717a;
+  transition: all 0.15s ease;
+}
+
+.size-btn:hover {
+  color: #18181b;
+}
+
+.size-btn.active {
+  background-color: #ffffff;
+  color: #18181b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.fill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  background-color: #f4f4f5;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.fill-btn {
+  height: 28px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #71717a;
+  transition: all 0.15s ease;
+}
+
+.fill-btn:hover {
+  color: #18181b;
+}
+
+.fill-btn.active {
+  background-color: #ffffff;
+  color: #18181b;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* 5. Bottom Right Zoom Controls */
+.bottom-zoom-pill {
+  position: absolute;
+  bottom: 20px;
+  right: 16px;
+  z-index: 40;
+  padding: 4px 6px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #52525b;
+  transition: all 0.15s ease;
+}
+
+.zoom-btn:hover {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.zoom-display {
+  font-size: 12px;
+  font-weight: 600;
+  color: #27272a;
+  min-width: 44px;
+  height: 28px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.zoom-display:hover {
+  background-color: #f4f4f5;
+}

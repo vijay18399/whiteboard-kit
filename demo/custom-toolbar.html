@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Toolbar — WhiteboardKit</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Peer Dependency & WhiteboardKit -->
+  <script src="https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js"></script>
+  <script src="../dist/index.umd.js"></script>
+
+  <!-- Extracted Stylesheet -->
+  <link rel="stylesheet" href="./css/custom-toolbar.css">
+</head>
+<body>
+
+  <div class="board-stage">
+
+    <!-- 1. TOP-RIGHT: Global Actions -->
+    <header class="board-top-right">
+      <button class="board-top-btn" id="btnImport" title="Import Canvas JSON">
+        <i data-lucide="folder-open"></i>
+        <span>Import</span>
+      </button>
+
+      <button class="board-top-btn" id="btnExport" title="Export Canvas JSON">
+        <i data-lucide="file-json"></i>
+        <span>Export</span>
+      </button>
+
+      <button class="board-top-btn primary" id="btnSnapImage" title="Download High-Res Snapshot">
+        <i data-lucide="download"></i>
+        <span>Export Image</span>
+      </button>
+
+      <button class="board-top-btn icon-only" id="btnClearBoard" title="Clear Canvas">
+        <i data-lucide="trash-2"></i>
+      </button>
+    </header>
+
+    <!-- 2. LEFT VERTICAL TOOLBAR: Primary Creation Tools Rail -->
+    <nav class="board-left-rail">
+      <!-- Select (V) -->
+      <button class="board-rail-btn active tip" data-tool="selection" data-tip="Select (V)">
+        <i data-lucide="mouse-pointer"></i>
+      </button>
+
+      <!-- Hand / Pan (H) -->
+      <button class="board-rail-btn tip" data-tool="panzoom" data-tip="Hand (H)">
+        <i data-lucide="hand"></i>
+      </button>
+
+      <div class="board-rail-divider"></div>
+
+      <!-- Pen / Freehand (P) -->
+      <button class="board-rail-btn tip" data-tool="freedraw" data-tip="Pen (P)">
+        <i data-lucide="pen-tool"></i>
+      </button>
+
+      <!-- Magic Stroke Eraser (E) -->
+      <button class="board-rail-btn tip" data-tool="magic-eraser" data-tip="Eraser (E)">
+        <i data-lucide="eraser"></i>
+      </button>
+
+      <div class="board-rail-divider"></div>
+
+      <!-- Shapes Flyout Trigger -->
+      <div class="rail-flyout-container" style="position: relative;">
+        <button class="board-rail-btn has-sub tip" id="btnShapesRail" data-tip="Shapes (S)">
+          <i data-lucide="square" id="railActiveShapeIcon"></i>
+          <span class="has-sub-indicator"></span>
+        </button>
+
+        <!-- Flyout Grid -->
+        <div class="board-flyout" id="railShapesFlyout">
+          <div class="flyout-shapes-grid">
+            <button class="flyout-item-btn active" data-shape="rectangle" title="Rectangle (R)">
+              <i data-lucide="square"></i>
+            </button>
+            <button class="flyout-item-btn" data-shape="circle" title="Circle (C)">
+              <i data-lucide="circle"></i>
+            </button>
+            <button class="flyout-item-btn" data-shape="triangle" title="Triangle">
+              <i data-lucide="triangle"></i>
+            </button>
+            <button class="flyout-item-btn" data-shape="diamond" title="Diamond (Flowchart)">
+              <i data-lucide="diamond"></i>
+            </button>
+            <button class="flyout-item-btn" data-shape="star" title="Star">
+              <i data-lucide="star"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow (A) -->
+      <button class="board-rail-btn tip" data-tool="arrow" data-tip="Connection Line / Arrow (A)">
+        <i data-lucide="move-right"></i>
+      </button>
+
+      <!-- Line (L) -->
+      <button class="board-rail-btn tip" data-tool="line" data-tip="Line (L)">
+        <i data-lucide="minus"></i>
+      </button>
+
+      <!-- Text (T) -->
+      <button class="board-rail-btn tip" data-tool="text" data-tip="Text (T)">
+        <i data-lucide="type"></i>
+      </button>
+
+      <div class="board-rail-divider"></div>
+
+      <!-- Add Image -->
+      <button class="board-rail-btn tip" id="btnAddImage" data-tip="Upload Image">
+        <i data-lucide="image"></i>
+      </button>
+
+      <!-- Duplicate (Ctrl+D) -->
+      <button class="board-rail-btn tip" id="btnDuplicate" data-tip="Duplicate Selection (Ctrl+D)">
+        <i data-lucide="copy"></i>
+      </button>
+
+      <!-- Delete Selection -->
+      <button class="board-rail-btn tip" id="btnDelete" data-tip="Delete Selection (Del)">
+        <i data-lucide="trash"></i>
+      </button>
+    </nav>
+
+    <!-- 3. CONTEXTUAL STYLE BAR: Floating Object Style Bar -->
+    <div class="board-context-bar">
+      <!-- Color Palette -->
+      <div class="color-swatches-strip">
+        <div class="color-pill active" style="background: #050038;" data-color="#050038" title="Ink Black"></div>
+        <div class="color-pill" style="background: #4262FF;" data-color="#4262FF" title="Royal Blue"></div>
+        <div class="color-pill" style="background: #10B981;" data-color="#10B981" title="Mint Emerald"></div>
+        <div class="color-pill" style="background: #F59E0B;" data-color="#F59E0B" title="Amber Orange"></div>
+        <div class="color-pill" style="background: #EF4444;" data-color="#EF4444" title="Coral Red"></div>
+        <div class="color-pill" style="background: #8B5CF6;" data-color="#8B5CF6" title="Violet Purple"></div>
+      </div>
+
+      <div class="context-divider"></div>
+
+      <!-- Stroke Thickness Pills -->
+      <div class="context-btn-group">
+        <button class="stroke-pill active" data-width="2" title="Thin (2px)">
+          <span class="stroke-pill-bar" style="width: 14px; height: 2px;"></span>
+        </button>
+        <button class="stroke-pill" data-width="4" title="Medium (4px)">
+          <span class="stroke-pill-bar" style="width: 14px; height: 4px;"></span>
+        </button>
+        <button class="stroke-pill" data-width="8" title="Thick (8px)">
+          <span class="stroke-pill-bar" style="width: 14px; height: 8px;"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. BOTTOM-LEFT: History Navigation -->
+    <footer class="board-bottom-left">
+      <button class="board-tool-btn" id="btnUndo" title="Undo (Ctrl+Z)">
+        <i data-lucide="undo-2"></i>
+      </button>
+      <button class="board-tool-btn" id="btnRedo" title="Redo (Ctrl+Y)">
+        <i data-lucide="redo-2"></i>
+      </button>
+    </footer>
+
+    <!-- 5. BOTTOM-RIGHT: Zoom & Viewport HUD -->
+    <aside class="board-zoom-hud">
+      <button class="board-tool-btn" id="btnZoomOut" title="Zoom Out (-)">
+        <i data-lucide="minus"></i>
+      </button>
+      <span class="zoom-pct-display" id="zoomText">100%</span>
+      <button class="board-tool-btn" id="btnZoomIn" title="Zoom In (+)">
+        <i data-lucide="plus"></i>
+      </button>
+      <div class="context-divider" style="height: 14px;"></div>
+      <button class="board-tool-btn" id="btnResetZoom" title="Reset Zoom">
+        <i data-lucide="maximize-2"></i>
+      </button>
+    </aside>
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="imageInput" accept="image/*" style="display: none;" />
+
+    <!-- Pure Whiteboard Engine -->
+    <whiteboard-element id="whiteboard" local-storage-key="board-canvas-v3"></whiteboard-element>
+
+  </div>
+
+  <!-- Extracted Script -->
+  <script src="./js/custom-toolbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+name: Deploy Demo Showcase to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Core Dependencies & Build Library
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build React Demo
+        run: |
+          cd examples/react-demo
+          npm ci
+          npm run build
+
+      - name: Build Angular Demo
+        run: |
+          cd examples/angular-demo
+          npm ci
+          npm run build -- --base-href ./
+
+      - name: Stage GitHub Pages Directory
+        run: |
+          mkdir -p _site
+          # Copy Showcase Index
+          cp index.html _site/
+          # Copy Vanilla & Lit Demos
+          cp -r demo _site/
+          # Copy Core Library Distribution
+          cp -r dist _site/
+          # Copy Built React & Angular Demos
+          mkdir -p _site/examples/react-demo _site/examples/angular-demo
+          cp -r examples/react-demo/dist _site/examples/react-demo/
+          cp -r examples/angular-demo/dist _site/examples/angular-demo/
+          # Prevent Jekyll processing
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

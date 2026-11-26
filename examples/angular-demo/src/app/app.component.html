@@ -1,0 +1,213 @@
+<div class="studio-app">
+  <!-- 1. SUBTLE CANVAS DOT GRID BACKGROUND -->
+  <div class="canvas-grid-bg"></div>
+
+  <!-- 2. TOP FLOATING APP BAR (Minimal, Glassmorphism) -->
+  <header class="top-nav-island">
+    <!-- Brand badge -->
+    <div class="brand-badge">
+      <div class="brand-glyph">
+        <mat-icon>gesture</mat-icon>
+      </div>
+      <span class="brand-title">Board</span>
+    </div>
+
+    <div class="island-divider"></div>
+
+    <!-- History Undo / Redo -->
+    <div class="button-group">
+      <button
+        mat-icon-button
+        class="icon-action-btn"
+        [disabled]="!canUndo"
+        (click)="undo()"
+        matTooltip="Undo (Ctrl+Z)">
+        <mat-icon>undo</mat-icon>
+      </button>
+      <button
+        mat-icon-button
+        class="icon-action-btn"
+        [disabled]="!canRedo"
+        (click)="redo()"
+        matTooltip="Redo (Ctrl+Y)">
+        <mat-icon>redo</mat-icon>
+      </button>
+    </div>
+
+    <div class="island-divider"></div>
+
+    <!-- Clear Board -->
+    <button
+      mat-icon-button
+      class="icon-action-btn danger-hover"
+      (click)="clearCanvas()"
+      matTooltip="Clear entire canvas">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+
+    <!-- Export Action -->
+    <button
+      mat-flat-button
+      class="export-pill-btn"
+      (click)="downloadSnapshot()"
+      matTooltip="Export PNG image">
+      <mat-icon>file_download</mat-icon>
+      <span>Export</span>
+    </button>
+  </header>
+
+  <!-- 3. TOP-CENTER FLOATING PRIMARY TOOLBAR ISLAND -->
+  <nav class="center-toolbar-island">
+    <!-- Select Tool -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'selection'"
+      (click)="setTool('selection')"
+      matTooltip="Select / Transform (V)">
+      <mat-icon>near_me</mat-icon>
+    </button>
+
+    <!-- Pan / Hand Tool -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'panzoom'"
+      (click)="setTool('panzoom')"
+      matTooltip="Pan canvas (H)">
+      <mat-icon>pan_tool</mat-icon>
+    </button>
+
+    <div class="tool-divider"></div>
+
+    <!-- Pen / Freehand Draw -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'freedraw'"
+      (click)="setTool('freedraw')"
+      matTooltip="Pen (P)">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <!-- Eraser Tool -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'eraser' || activeTool === 'magic-eraser'"
+      (click)="setTool('magic-eraser')"
+      matTooltip="Eraser (E)">
+      <mat-icon>auto_fix_high</mat-icon>
+    </button>
+
+    <!-- Text Tool -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'text'"
+      (click)="setTool('text')"
+      matTooltip="Text box (T)">
+      <mat-icon>text_fields</mat-icon>
+    </button>
+
+    <!-- Shapes Menu -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="isShapeActive()"
+      [matMenuTriggerFor]="shapesMenu"
+      matTooltip="Geometric Shapes">
+      <mat-icon>{{ getActiveShapeIcon() }}</mat-icon>
+    </button>
+    <mat-menu #shapesMenu="matMenu" class="modern-dropdown-menu">
+      <button
+        *ngFor="let s of shapes"
+        mat-menu-item
+        (click)="selectShape(s.id)"
+        class="modern-menu-item">
+        <mat-icon class="menu-item-icon">{{ s.icon }}</mat-icon>
+        <span class="menu-item-text">{{ s.label }}</span>
+      </button>
+    </mat-menu>
+
+    <!-- Laser Pointer Tool -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      [class.active]="activeTool === 'laser'"
+      (click)="setTool('laser')"
+      matTooltip="Laser pointer (K)">
+      <mat-icon>flare</mat-icon>
+    </button>
+
+    <!-- Insert Image -->
+    <button
+      mat-icon-button
+      class="tool-btn"
+      (click)="addImage()"
+      matTooltip="Insert image">
+      <mat-icon>image</mat-icon>
+    </button>
+
+    <div class="tool-divider"></div>
+
+    <!-- Color Picker Dropdown Trigger -->
+    <button
+      mat-icon-button
+      class="tool-btn color-trigger-btn"
+      [matMenuTriggerFor]="colorMenu"
+      matTooltip="Color swatch">
+      <span class="color-indicator-circle" [style.backgroundColor]="currentColor"></span>
+    </button>
+    <mat-menu #colorMenu="matMenu" class="modern-dropdown-menu">
+      <div class="color-grid-panel" (click)="$event.stopPropagation()">
+        <button
+          *ngFor="let c of colors"
+          class="color-circle-btn"
+          [style.backgroundColor]="c.value"
+          [class.active]="currentColor === c.value"
+          [matTooltip]="c.label"
+          (click)="setColor(c.value)">
+        </button>
+      </div>
+    </mat-menu>
+  </nav>
+
+  <!-- 4. BOTTOM-RIGHT FLOATING ZOOM CONTROLLER ISLAND -->
+  <footer class="bottom-zoom-island">
+    <button
+      mat-icon-button
+      class="zoom-step-btn"
+      (click)="zoom('out')"
+      matTooltip="Zoom Out (-)">
+      <mat-icon>remove</mat-icon>
+    </button>
+
+    <button
+      mat-button
+      class="zoom-value-btn"
+      (click)="zoom('reset')"
+      matTooltip="Reset zoom to 100%">
+      {{ zoomLevel }}%
+    </button>
+
+    <button
+      mat-icon-button
+      class="zoom-step-btn"
+      (click)="zoom('in')"
+      matTooltip="Zoom In (+)">
+      <mat-icon>add</mat-icon>
+    </button>
+  </footer>
+
+  <!-- 5. WHITEBOARD WEB COMPONENT CANVAS ENGINE -->
+  <main class="studio-canvas-stage">
+    <whiteboard-element
+      #whiteboard
+      active-tool="selection"
+      local-storage-key="angular-modern-studio-v3"
+      enable-local-storage="false"
+      class="whiteboard-viewport">
+    </whiteboard-element>
+  </main>
+</div>
