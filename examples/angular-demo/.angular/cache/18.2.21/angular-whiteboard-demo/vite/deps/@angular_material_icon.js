@@ -1,10 +1,10 @@
 import {
+  MatCommonModule
+} from "./chunk-NFSX55K3.js";
+import {
   DomSanitizer,
   HttpClient
 } from "./chunk-TD2HGZ7Z.js";
-import {
-  MatCommonModule
-} from "./chunk-3TUIINMF.js";
 import {
   DOCUMENT
 } from "./chunk-EYFURZVN.js";

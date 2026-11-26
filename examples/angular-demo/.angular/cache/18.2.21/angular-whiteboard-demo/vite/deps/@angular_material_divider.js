@@ -1,7 +1,7 @@
 import {
   MatCommonModule,
   coerceBooleanProperty
-} from "./chunk-3TUIINMF.js";
+} from "./chunk-NFSX55K3.js";
 import "./chunk-EYFURZVN.js";
 import {
   ChangeDetectionStrategy,

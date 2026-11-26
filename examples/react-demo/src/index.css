@@ -261,8 +261,9 @@ button:focus-visible {
   height: 38px;
   border-radius: 10px;
   color: #52525b;
-  flex-direction: column;
-  gap: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.15s ease;
 }
 

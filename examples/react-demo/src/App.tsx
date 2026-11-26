@@ -317,11 +317,10 @@ export default function App() {
                   <button
                     key={s.id}
                     onClick={() => selectShapeTool(s.id)}
-                    title={`${s.label} (${s.shortcut})`}
+                    title={s.label}
                     className={`shape-opt-btn ${isCur ? 'active' : ''}`}
                   >
-                    <Icon size={16} />
-                    <span className="shape-shortcut">{s.shortcut}</span>
+                    <Icon size={18} />
                   </button>
                 );
               })}

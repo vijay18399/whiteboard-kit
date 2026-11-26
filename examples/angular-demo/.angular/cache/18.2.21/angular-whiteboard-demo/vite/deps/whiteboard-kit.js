@@ -5,7 +5,7 @@ import {
   __spreadValues
 } from "./chunk-WDMUDEB6.js";
 
-// ../../node_modules/fabric/dist/index.min.mjs
+// node_modules/fabric/dist/index.min.mjs
 var e = Object.defineProperty;
 var t = (t2, n2) => {
   let r2 = {};
@@ -10694,7 +10694,7 @@ var Cc = t({
   Vintage: () => ec
 });
 
-// ../../dist/index.js
+// node_modules/whiteboard-kit/dist/index.js
 var y2 = globalThis;
 var b2 = y2.ShadowRoot && (y2.ShadyCSS === void 0 || y2.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype;
 var te2 = Symbol();
@@ -14569,7 +14569,7 @@ var Z2 = class extends M2 {
       height: 34px;
     }
 
-    /* Mobile view: fits width like Excalidraw, shapes grouped into single menu icon */
+    /* Mobile view: compact responsive layout */
     @media (max-width: 768px) {
       :host {
         display: flex;
